@@ -4,13 +4,35 @@ Please submit the complete agent trace for the work you did on this challenge as
 
 Include every session you used for this challenge, including sessions in which you planned, coded, debugged, or reviewed the solution. If you used more than one agent harness, include traces from each one. Keep the original files and folder structure where practical; do not convert JSONL, SQLite, or other structured logs into screenshots or summaries.
 
-## Before you start
+## Prepare With Orchestrate MCP
 
-1. Finish the session(s) you intend to submit, then quit the app or CLI before copying its files. This helps ensure logs are written completely.
-2. Create a temporary folder named `agent-trace` somewhere easy to find, such as your Desktop. Copy only the relevant trace files into it. Keep each tool in its own subfolder, for example `agent-trace/claude-code/` and `agent-trace/codex/`.
-3. Include the session files for this challenge, not your entire home directory or application-data folder.
-4. Review the staged files before sharing. Traces can contain source code, local file paths, prompts, tool arguments and output, screenshots, and other private information. Remove or redact secrets (API keys, tokens, passwords, cookies, private keys), personal information, and material you are not allowed to share. Do not include authentication files, settings, or credentials.
-5. Zip the `agent-trace` folder using your operating system’s built-in archive tool. Name the result `agent-trace.zip`.
+The output is **`agent-trace.zip` in the challenge repository root**, beside `code.zip`, `output.csv` and `log.txt`. The trace archive is a separate artifact from the root conversation log. It can be prepared before the interview, but is uploaded only when live challenge status enables the later `agent_trace` phase.
+
+Ask your coding assistant:
+
+> Find this project's agent traces and create agent-trace.zip in the repository root. Show which sessions you included and anything missing or incomplete.
+
+When the preparation tools are available, the assistant should:
+
+1. Confirm that the configured workspace is this challenge checkout, and read the live requirements with `get_orchestrate_submission`.
+2. Call `discover_orchestrate_agent_traces` for supported Codex/Claude Code stores. Discovery matches recorded project directories; it does not treat a mention of the project in an unrelated conversation as a match. Show the matching session metadata and disclose unsupported or ambiguous sessions. Never copy an entire session store or home directory.
+3. Select only this challenge's sessions, including relevant planning, coding, debugging and review work. For other harnesses, follow their export steps below and stage reviewed structured exports under `agent-trace/<harness>/` inside this checkout. Do not package a raw database containing unrelated sessions.
+4. Call `package_orchestrate_agent_traces` with the selected `trace_ids`, or explicit `staged_paths` for reviewed exports. This creates a fresh root `agent-trace.zip` and reports its members, exclusions and warnings. Existing output is preserved unless replacement was explicitly requested. Source logs remain unchanged; automatic exclusions and redaction do not guarantee every secret or private detail was removed. Review the resulting copy before sharing it.
+5. Treat traces from a running session as **incomplete snapshots**. Prepare a new archive after the relevant sessions finish; a running assistant must not claim to have its own complete final trace or quit itself automatically. A later session can collect the finished session's export.
+6. Run `preflight_orchestrate_artifacts` or the MCP `prepare_orchestrate_artifacts` tool on `agent-trace.zip` before upload. Explain local archive findings and any unavailable/unsupported checks. Preflight sends selected CSV/transcript bytes to Community for applicable checks and inspects archives locally, without saving a submission artifact/S3 object, spending an upload attempt or advancing progress. Format findings remain advisory; file access, size/type and authorization restrictions still apply.
+7. Upload only when the existing challenge phase permits agent traces. Preparing or checking the archive is not permission to upload or finalize it.
+
+For a custom trace location, unsupported tool or export that the MCP cannot identify, explain the limitation and use the explicit staging workflow. Do not invent missing sessions, fabricate a trace, or silently include unrelated history.
+
+## Manual Collection Or Other Coding Tools
+
+If the MCP preparation tools are unavailable, use the harness instructions below:
+
+1. Let the sessions you intend to submit finish, and close each finished app/CLI when needed to flush its logs. If you collect while a session is running, label it as a snapshot and collect it again afterward. Do not ask the active assistant to terminate itself.
+2. Create `agent-trace/` **inside the challenge repository root**. Keep each tool in its own subfolder, such as `agent-trace/claude-code/` or `agent-trace/codex/`.
+3. Copy only identified challenge-session exports. Include relevant sessions from each tool you used; preserve their structured formats and relevant subagent folders. Missing exports must be disclosed rather than reconstructed.
+4. Review staged copies. Remove or redact credentials, tokens, cookies, passwords, private keys, real personal data and material you cannot share. Exclude `auth.json`, `config.toml`, `.env`, MCP/settings files, and unrelated sessions. Keep originals unchanged.
+5. Create a fresh root `agent-trace.zip` from the reviewed staging folder, inspect its members and keep the previous archive until you intentionally replace it. Do not update an old ZIP in place because removed files can survive.
 
 ## Claude Code
 
@@ -95,13 +117,13 @@ To redact sensitive transcript and file data during export, add `--sanitize`:
 opencode session export <session-id> --sanitize > <session-id>.json
 ```
 
-Place the exported files in `agent-trace/opencode/`. If the CLI is unavailable and you need to provide the raw database instead, quit OpenCode first, copy only `opencode.db` into the staging folder, and inspect the copy for unrelated/private data. Never include `auth.json`, which can contain provider credentials. The default OpenCode data folder also contains logs and snapshots; those are not substitutes for the session exports.
+Place the exported files in `agent-trace/opencode/`. If the CLI is unavailable, obtain an export through the supported interface or explain that the trace cannot yet be collected. Do not submit a raw database that contains unrelated sessions. Never include `auth.json`, which can contain provider credentials. The default OpenCode data folder also contains logs and snapshots; those are not substitutes for the session exports.
 
 ## Other Harnesses
 
 If you used an agent harness or coding tool that is not listed above (for example, Aider, Goose, RooCode, Cline, Devin, Factory, or JetBrains Junie):
 
-1. **Finish and quit the session** so all logs and session files are completely written to disk.
+1. **Finish the relevant session** and let its logs flush; close the finished app/CLI when needed. A copy from an active session is only a snapshot. Do not terminate the active assistant automatically.
 2. **Create a tool subfolder** inside `agent-trace/` named after the harness (for example, `agent-trace/cursor/`, `agent-trace/windsurf/`, `agent-trace/copilot/`, `agent-trace/aider/`, or `agent-trace/goose/`).
 3. **Export and copy the session traces for this challenge:**
    - Use the tool’s built-in session, chat, or trajectory export feature (UI or CLI) to save a readable or structured export into `agent-trace/<harness-name>/`.
@@ -109,22 +131,18 @@ If you used an agent harness or coding tool that is not listed above (for exampl
 4. **Redact secrets and exclude credentials:** Remove or redact any API keys, tokens, passwords, cookies, private keys, or personal data. Do **not** include authentication files, settings, or credential stores (such as `auth.json`, `config.json`, `mcp.json`, `mcp_config.json`, or `.env`).
 5. **Package and upload:** Follow the steps below to create `agent-trace.zip` and upload it with your challenge submission.
 
-## Create the ZIP
+## Create The ZIP Manually
 
-### macOS or Linux
-
-From the directory containing `agent-trace/`:
+With `agent-trace/` reviewed inside the repository root, create a fresh archive in a temporary directory on macOS/Linux:
 
 ```sh
-zip -r agent-trace.zip agent-trace
+orchestrate_archive_dir="$(mktemp -d)"
+zip -r "$orchestrate_archive_dir/agent-trace.zip" agent-trace
+unzip -l "$orchestrate_archive_dir/agent-trace.zip"
 ```
 
-### Windows PowerShell
+Inspect only after ZIP creation succeeds. Move the reviewed ZIP to repository-root `agent-trace.zip` deliberately; keep any previous archive until you approve replacement. Remove the temporary directory when empty.
 
-From the directory containing `agent-trace/`:
+On Windows, run `Compress-Archive` on the reviewed `agent-trace/` staging folder using a new, unused destination ZIP filename, inspect it, then rename it to root `agent-trace.zip`. Avoid `-Force` until you intend to replace a previous result. Always exclude credentials from the staging copy first.
 
-```powershell
-Compress-Archive -Path .\agent-trace -DestinationPath .\agent-trace.zip -Force
-```
-
-Open the ZIP once after creating it and confirm it contains the intended traces and no credentials or unrelated files. Submit `agent-trace.zip` with your challenge submission.
+Confirm the archive contains the intended sessions and disclose any incomplete snapshots or unavailable history. Review is still necessary after automated redaction. Upload `agent-trace.zip` only in the enabled agent-trace phase; it does not replace `log.txt` or the required AI interview.
