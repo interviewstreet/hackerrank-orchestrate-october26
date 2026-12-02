@@ -132,16 +132,18 @@ After core submission, the required AI interview is still part of the journey. P
 
 Open the challenge page and choose **Connect MCP** to configure your coding assistant. Set its approved workspace to this repository root. You can then ask:
 
-> Prepare my submission files, check them before uploading, and explain anything I should fix. Ask me before final submission.
+> I’m done working on this challenge. Package the necessary artifacts and show me anything I should fix. Don’t upload yet.
 
-The assistant should perform these steps, rather than leave you to infer the commands:
+Packaging starts only after this explicit preparation request. Asking how to submit only explains the requirements; it does not start preparation. You can keep editing after packaging and later ask to regenerate the artifacts. Existing archives are not rebuilt automatically.
+
+After the preparation request, the assistant should:
 
 1. Read the live requirements and inspect your solution's actual entry point. Generate the root `output.csv` by running your documented solution command. The Python starter uses `python3 code/main.py`.
 2. Use `package_orchestrate_code` with explicit input paths, such as `README.md` and `code`, to create root `code.zip`. Include required dependency/setup files if your layout needs them. The tool reports included and excluded files and does not silently replace an existing archive.
 3. Keep the existing root `log.txt` as the transcript. It is uploaded directly, without zipping or inventing missing history.
 4. Run `preflight_orchestrate_artifacts`, or the MCP `prepare_orchestrate_artifacts` tool, on the selected files. Show file-specific findings and correction steps **before saving an upload**. Applicable CSV/transcript checks send selected bytes to Community; archive inspection is local. The checks create no submission artifact or S3 object, spend no upload attempt, and do not advance progress or start evaluation.
 5. Explain advisory CSV/transcript warnings without introducing an extra approval step. When a validator is unavailable or an archive check is unsupported, say so. Size/type, missing files, files that cannot be read from disk, unsafe paths and authorization restrictions still apply. A format check is not a correctness score.
-6. Upload the intended files through the existing workflow. Show the exact files and ask for explicit confirmation before final submission. After submission, show the saved status and AI interview next step.
+6. Stop after showing the prepared artifacts and findings. When you separately ask to upload, use the intended files through the existing workflow. Show the exact files and ask for explicit confirmation before final submission. After submission, show the saved status and AI interview next step.
 
 For traces, ask:
 

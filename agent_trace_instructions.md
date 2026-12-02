@@ -12,7 +12,9 @@ Ask your coding assistant:
 
 > Find this project's agent traces and create agent-trace.zip in the repository root. Show which sessions you included and anything missing or incomplete.
 
-When the preparation tools are available, the assistant should:
+Start trace discovery/collection and packaging only after the participant explicitly asks to prepare/package finished artifacts or collect their traces. A question about submission or normal coding is not permission to collect traces. Do not run collection in the background. Preparation alone does not authorize uploading. After later edits, wait for an explicit regeneration request before replacing the archive.
+
+When preparation is requested and the tools are available, the assistant should:
 
 1. Confirm that the configured workspace is this challenge checkout, and read the live requirements with `get_orchestrate_submission`.
 2. Call `discover_orchestrate_agent_traces` for supported Codex/Claude Code stores. Discovery matches recorded project directories; it does not treat a mention of the project in an unrelated conversation as a match. Show the matching session metadata and disclose unsupported or ambiguous sessions. Never copy an entire session store or home directory.
