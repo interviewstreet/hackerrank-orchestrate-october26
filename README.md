@@ -130,7 +130,11 @@ After core submission, the required AI interview is still part of the journey. P
 
 ### With Orchestrate MCP
 
-Open the challenge page and choose **Connect MCP** to configure your coding assistant. Set its approved workspace to this repository root. You can then ask:
+Open this repository in your coding assistant and let it read `AGENTS.md`. Ask **"What can Orchestrate do?"** for the capability guide. On the challenge page, choose **Connect MCP** to configure a compatible assistant for live account/submission operations. No exact prompt or slash command is required.
+
+Some assistants offer optional **Help**, **Prepare artifacts** and **Review submission** entries from the MCP prompts. The assistant controls that menu; the same ordinary-language requests work when it is absent.
+
+When ready, ask:
 
 > I’m done working on this challenge. Package the necessary artifacts and show me anything I should fix. Don’t upload yet.
 
@@ -138,10 +142,10 @@ Packaging starts only after this explicit preparation request. Asking how to sub
 
 After the preparation request, the assistant should:
 
-1. Read the live requirements and inspect your solution's actual entry point. Generate the root `output.csv` by running your documented solution command. The Python starter uses `python3 code/main.py`.
-2. Use `package_orchestrate_code` with explicit input paths, such as `README.md` and `code`, to create root `code.zip`. Include required dependency/setup files if your layout needs them. The tool reports included and excluded files and does not silently replace an existing archive.
+1. Read the live requirements when connected and inspect your actual entry point. Check root `output.csv`; generate it when needed using the documented solution command. The Python starter uses `python3 code/main.py`. Offline checks cannot establish current server requirements.
+2. Create a fresh root `code.zip` locally from reviewed explicit inputs such as `README.md` and `code`, including any required non-secret dependency/setup files elsewhere. Use the commands below or a local helper only if it exists and has been inspected. Inspect the archive contents and explain exclusions. Preserve an old archive until its requested replacement is created successfully.
 3. Keep the existing root `log.txt` as the transcript. It is uploaded directly, without zipping or inventing missing history.
-4. Run `preflight_orchestrate_artifacts`, or the MCP `prepare_orchestrate_artifacts` tool, on the selected files. Show file-specific findings and correction steps **before saving an upload**. Applicable CSV/transcript checks send selected bytes to Community; archive inspection is local. The checks create no submission artifact or S3 object, spend no upload attempt, and do not advance progress or start evaluation.
+4. Check selected files locally against the challenge instructions and live limits; show file-specific findings and fixes **before uploading**. Local preparation creates no server upload or progress change. The hosted MCP provides guidance and upload URLs; it cannot read, package or inspect local files. Do not invent a local helper or pre-upload API check. After a separate upload request, use the existing server validation tool to explain the actual saved-upload findings.
 5. Explain advisory CSV/transcript warnings without introducing an extra approval step. When a validator is unavailable or an archive check is unsupported, say so. Size/type, missing files, files that cannot be read from disk, unsafe paths and authorization restrictions still apply. A format check is not a correctness score.
 6. Stop after showing the prepared artifacts and findings. When you separately ask to upload, use the intended files through the existing workflow. Show the exact files and ask for explicit confirmation before final submission. After submission, show the saved status and AI interview next step.
 
@@ -149,7 +153,7 @@ For traces, ask:
 
 > Find this project's agent sessions and create agent-trace.zip in the repository root. Show what you included and any missing or incomplete sessions.
 
-The assistant calls `discover_orchestrate_agent_traces` to find project-matching Codex/Claude Code sessions, then `package_orchestrate_agent_traces` to package the selected trace IDs. For other coding tools, export the relevant sessions, review them, stage them inside this checkout and ask the assistant to package those explicit exports. Read [agent trace instructions](./agent_trace_instructions.md) for each harness. Active-session copies are incomplete snapshots; rebuild after the relevant work finishes. The trace ZIP is separate from `log.txt` and is uploaded only when the later agent-trace phase opens.
+The assistant follows [agent trace instructions](./agent_trace_instructions.md) for every harness used. Identify matching project sessions and use supported exports; review and stage the selected copies locally under `agent-trace/<harness>/`, then create root `agent-trace.zip`. Do not collect unrelated history or invent missing exports. Active-session copies are incomplete snapshots; collect the finished sessions later when requested. The trace ZIP is separate from `log.txt` and is uploaded only when the later agent-trace phase opens.
 
 ### Without MCP
 

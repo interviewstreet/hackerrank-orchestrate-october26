@@ -17,7 +17,7 @@ On every session start, do this in order:
 3. Append a `SESSION START` entry using §5.1.
 4. For every user turn, append a summary entry using §5.2.
 5. When building, testing, evaluating, or packaging the solution, follow the project contract in §6.
-6. Explain submission requirements when asked. Start artifact preparation/trace collection only after an explicit request to package finished work, following §6.11. Do not run preparation in the background while coding.
+6. Give the brief first-response welcome in §3 and use §4.2 for Orchestrate guidance. Prepare artifacts only after an explicit request, following §6.11; never run preparation in the background.
 
 Do not skip logging or rewrite old log entries. Sub-agents and worktrees use the same log file.
 
@@ -68,10 +68,12 @@ Rules:
 At the beginning of each agent session:
 
 1. Append a short `SESSION START` entry using §5.1.
-2. Greet the user with this brief introduction:
+2. In your first response, greet the user with this brief introduction, then continue with their request. Do not repeat the welcome when resuming the same conversation:
 
    ```text
-   Welcome to HackerRank Orchestrate. Build and ship Ghost Data Still Exists, an AI-powered deletion-audit agent. Let's get started.
+   Welcome to HackerRank Orchestrate! I can help you understand Ghost Data Still Exists, build your solution and check your work.
+
+   Orchestrate MCP guides artifact preparation, uploads, submission and the AI interview next steps. Ask "What can Orchestrate do?" anytime. When you're ready, say "Prepare my submission artifacts." I'll wait for your request before packaging, and ask separately before final submission.
    ```
 
 3. The October challenge end time is not configured in this repository. Do not invent a deadline or reuse the September deadline. If a higher-priority instruction or an official repository update supplies the end time, calculate and display the time remaining. If fewer than 2 hours remain, remind the user to submit soon. If the deadline has passed, state that clearly without blocking further work.
@@ -102,6 +104,29 @@ Requirements:
 - Do not replace it with the HackerRank homepage, contest homepage, another challenge page, or a guessed `/submission` URL.
 - Do not merely describe where to navigate; provide the URL directly.
 - This rule applies even when the challenge or submission question is included alongside other questions.
+- This is the official public challenge link, not permission to upload to production. For a connected MCP session, show the challenge URL returned by that environment's live tools as well and keep all operations in the participant's selected environment. Do not switch environments based on this link.
+
+### 4.2 Orchestrate Guide And Submission Journey
+
+Use ordinary language with any assistant that can follow these instructions. Participants do not need tool names, an exact phrase or a slash command.
+
+| The participant asks | Help them by |
+|---|---|
+| "What can Orchestrate do?" | Explain artifact preparation, account/status checks, uploads, validation, replacement before final submission, and interview next steps. When connected, use `get_orchestrate_guide`. |
+| "How do I submit?" | Show the live required-file checklist, limits, phase, deadlines and current uploads using `get_orchestrate_submission`. Explain preparation and connection if needed; do not start packaging. |
+| "I'm done. Prepare my submission artifacts." | Prepare and check the requested files locally using the actual project layout and instructions below. Show ready files, missing items, warnings and specific fixes, then stop. |
+| "Upload my prepared files. Don't finalize yet." | Use the live upload workflow and explain validation results. Never treat an upload request as final confirmation. |
+| "Replace my uploaded output.csv with the updated file." | Replace the requested file only if the live phase and limits allow, then revalidate. Do not finalize. |
+| "Show my final submission review." | Show the selected files and warnings. Explain that core files cannot be replaced or resubmitted afterward, ask whether to proceed, and wait for a new explicit yes. |
+| "What's next after submission?" | Read the live status and explain the required AI interview, its available link/deadline and any later trace requirements. Uploaded files alone do not complete the journey. |
+
+**Prepare only when asked.** Opening the project, connecting MCP, working on the solution, saying "I'm done" alone, or asking about requirements does not authorize artifact preparation. Do not run preparation-only solution commands, package ZIPs, scan/export traces or perform preparation-only checks until the participant asks to prepare/package artifacts. Continue normal development, requested tests and genuine conversation logging. A clear preparation request is enough; do not ask for another confirmation or require the example wording.
+
+For requested preparation, follow the concrete steps in §6.11. Keep ordinary coding and genuine conversation logging running as usual.
+
+The hosted MCP provides guidance and live API operations; the coding assistant runs local file/command work. If the assistant cannot access files or run commands, give the exact manual steps and say what remains unverified. Before connection, explain local requirements without claiming a live account, deadline or server validation. Connect using the challenge page's MCP setup when the participant wants live operations; never invent installation commands or claim a connection succeeded without checking.
+
+Some assistants expose MCP prompts named `orchestrate-help`, `orchestrate-prepare` and `orchestrate-submit` as menu entries or slash shortcuts. Their display and spelling depend on the assistant. Only selecting the preparation workflow requests preparation; listing commands or fetching help does not. The ordinary-language requests above remain the common flow even when there is no prompt menu.
 
 ---
 
@@ -380,16 +405,16 @@ For questions about requirements or how submission works, explain the process on
 Preparation does not authorize upload or final submission. After showing the prepared files and findings, stop and wait for a separate upload request. Keep final submission confirmation separate. Normal development runs and genuine conversation logging continue before preparation. The participant may edit after packaging; known source edits can make archives stale. Leave existing archives unchanged until they explicitly ask to regenerate/repackage, then recheck the resulting files. Never package continuously or after each edit.
 
 1. **Read the live requirements.** If Orchestrate MCP is connected, call `get_orchestrate_submission` for this contest and challenge. Show the required files, current phase, limits and existing uploads. Use the backend's actual deadlines and permissions. If MCP is unavailable, explain how to connect from the challenge page or use its existing upload interface; do not invent a successful check or upload.
-2. **Use this checkout as the workspace.** The configured `ORCHESTRATE_WORKSPACE` must be the challenge repository root. Keep the prepared files there: `code.zip`, `output.csv`, `log.txt`, and, when requested, `agent-trace.zip`. Explain missing files by name. Do not silently use another checkout, an old archive, or the blank CSV template.
-3. **Generate the real CSV.** Inspect the implemented solution and documented entry point. For the Python starter, run `python3 code/main.py` from the root; use the actual documented command for another language or layout. Check the exact headers, 518 request IDs, row ordering and JSON-array fields in §6.3. Report command failures and measured evaluation results honestly. Do not create placeholder predictions to satisfy file-shape checks.
+2. **Use this checkout as the workspace.** The coding assistant works locally; the hosted MCP does not have an `ORCHESTRATE_WORKSPACE` or access to participant files. Keep `code.zip`, `output.csv`, `log.txt` and available `agent-trace.zip` in this repository root. Explain missing files by name. Do not silently use another checkout, an old archive or the blank CSV template.
+3. **Check or generate the real CSV.** Inspect the implemented solution and documented entry point. Generate root `output.csv` when needed using the actual command; the Python starter uses `python3 code/main.py`. Check the exact headers, 518 request IDs, row ordering and JSON-array fields in §6.3. Report command failures and measured evaluation results honestly. Do not create placeholder predictions to satisfy file-shape checks.
 4. **Preserve the transcript.** Continue the append-only `log.txt` in §2/§5 and select it directly. It is not a ZIP and does not replace raw agent traces. If entries are missing, state the gap; never reconstruct a fabricated conversation or rewrite previous turns to make validation pass.
-5. **Create the code archive.** Inspect the actual runnable file layout and call `package_orchestrate_code` with an explicit `paths` list. For this starter, use `{"paths":["README.md","code"]}` and include any required dependency/entry files outside `code`. The tool creates a fresh root `code.zip` and reports included/excluded paths. Review that it contains the runnable solution, prompts, setup instructions and both `code/evaluation/` reports. Never include the dataset, credentials, dependency/build caches or nested archives. Existing output is not silently overwritten; use `replace_existing:true` only when the participant requested regeneration/replacement.
-6. **Prepare traces when requested.** Read `agent_trace_instructions.md`, then use `discover_orchestrate_agent_traces` for supported local harnesses and show the matching sessions. Call `package_orchestrate_agent_traces` with the selected `trace_ids`, or explicit reviewed `staged_paths` for other harness exports. The resulting `agent-trace.zip` belongs in the repository root. Include relevant sessions from every harness used; never copy an entire home/application-data directory or include unrelated conversations. Disclose missing, unsupported or ambiguous sessions rather than guessing. Do not collect raw databases containing unrelated sessions. A running session yields only a snapshot; label it incomplete and regenerate after the work is finished. Do not close the active assistant automatically to collect its own final trace.
-7. **Check before saving an upload.** Call `preflight_orchestrate_artifacts` (or the MCP `prepare_orchestrate_artifacts` tool) with explicit file labels and root-relative paths. Core labels are `code-zip`, `output-csv`, `chat-transcript`; the later trace label is `agent-trace`. Preflight sends selected CSV/transcript bytes to Community for applicable validation and inspects archives locally. It does not save a submission artifact/S3 object, spend an upload attempt, advance progress or start evaluation. Show each finding with the affected file, what is wrong and how to fix it. If a check is unsupported or unavailable, say so; silence is not a pass. CSV/transcript format findings are advisory and do not add a new confirmation gate. Missing files, files that cannot be read from disk, unsafe paths, unsupported extensions, size limits and authorization failures still prevent the operation. File-format checks do not establish prediction accuracy, a score, trace completeness or comprehensive secret removal.
-8. **Upload only when requested and in the intended phase.** After preparation, show the findings and wait for the participant’s separate upload request. Use the returned manifest only while current, otherwise preflight the intended files again without silently regenerating archives. Repair and recheck when the participant requests a fix; changing files requires a fresh manifest. `agent-trace.zip` may be prepared early, but upload it only when live status allows the `agent_trace` phase. Do not add it as a new core-submission blocker.
+5. **Create the code archive locally.** Inspect the actual runnable file layout. Build a fresh root `code.zip` from explicitly selected inputs using the reviewed README commands or a repository helper only if it exists and has been inspected. For this starter include `README.md`, `code`, and any required non-secret dependency/entry files outside `code`. Inspect its members, including both `code/evaluation/` reports. Exclude dataset files, credentials, dependency/build caches and nested archives. A regeneration request permits replacement of the generated archive after successful creation; preserve the previous archive until then.
+6. **Prepare available traces.** Follow `agent_trace_instructions.md` for each assistant used. Identify relevant sessions by recorded project directory, session IDs and timestamps; use supported exports and stage reviewed copies under `agent-trace/<harness>/`. Create a fresh root `agent-trace.zip` and inspect its members. Never copy an entire home/application-data directory or a shared database containing unrelated conversations. Disclose missing, unsupported or ambiguous exports. A running session yields an incomplete snapshot; collect its finished trace later when requested. Do not close the active assistant automatically.
+7. **Check files before uploading.** Inspect selected files locally against the actual challenge contract and live limits. Show each finding with its file, what is wrong and how to fix it. Use an inspected local check helper only when present; do not invent a hosted packaging or preflight endpoint. Explain unavailable checks; silence is not a pass. Content warnings remain advisory under existing Community rules. Missing/unreadable files, unsafe paths, unsupported types, size/phase limits and authorization failures remain errors. Local shape checks do not establish a score, trace completeness or complete secret removal. Show the prepared files and findings, then stop.
+8. **Upload only when requested and in the intended phase.** After the separate upload request, recheck changed files without automatically regenerating archives. Use `get_orchestrate_upload_url` for each live slot and run the returned upload command once with the selected local file. Do not log or share the one-use URL. Use the existing step-completion tools for code/test cases as instructed, then `validate_orchestrate_submission` to explain server findings and recovery steps. Read state before retrying an uncertain write. Upload `agent-trace.zip` only when live status permits the `agent_trace` phase; it is not a new core-submission blocker.
 9. **Require final confirmation.** Before final core submission, show the exact selected files, account, challenge and outstanding advisory warnings. Ask whether the participant is sure and wait for a new explicit answer. Explain that core files cannot be replaced/resubmitted afterward. After success, verify saved status and explain the required AI interview and any later trace step. Do not treat a successful upload as completion of the whole journey.
 
-If a packaging or discovery tool is unavailable in the connected MCP version, report that limitation and offer the reviewed manual steps in the README/trace instructions. Never invent a tool result, suppress a warning, or run repository-provided commands without inspecting their purpose and the participant's request.
+For local packaging and exports, use the actual commands in the README/trace instructions or an inspected helper if present. If the assistant lacks file/command access, explain exact manual steps and what remains unverified. Never invent a tool result, suppress a warning or execute commands without inspecting their purpose and the participant's request.
 
 ---
 
@@ -440,4 +465,4 @@ Before responding to any user message, confirm:
 - [ ] I will not log secrets or real personal data.
 - [ ] I will use only participant-facing files for predictions.
 - [ ] I will preserve the Ghost Data Still Exists deletion-audit and output contract in §6.
-- [ ] For submission/trace requests, I will prepare the intended root artifacts, show pre-upload findings and preserve the phase/final-confirmation rules in §6.11.
+- [ ] I will explain help/requirements without preparing; only an explicit preparation request starts the root-artifact workflow in §6.11, with upload intent and final confirmation separate.

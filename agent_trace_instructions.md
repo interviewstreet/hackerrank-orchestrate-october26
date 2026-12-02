@@ -14,21 +14,21 @@ Ask your coding assistant:
 
 Start trace discovery/collection and packaging only after the participant explicitly asks to prepare/package finished artifacts or collect their traces. A question about submission or normal coding is not permission to collect traces. Do not run collection in the background. Preparation alone does not authorize uploading. After later edits, wait for an explicit regeneration request before replacing the archive.
 
-When preparation is requested and the tools are available, the assistant should:
+The hosted MCP supplies live requirements and upload operations; the coding assistant performs local export and packaging. When preparation is requested, the assistant should:
 
-1. Confirm that the configured workspace is this challenge checkout, and read the live requirements with `get_orchestrate_submission`.
-2. Call `discover_orchestrate_agent_traces` for supported Codex/Claude Code stores. Discovery matches recorded project directories; it does not treat a mention of the project in an unrelated conversation as a match. Show the matching session metadata and disclose unsupported or ambiguous sessions. Never copy an entire session store or home directory.
+1. Work in this challenge checkout. Read the live requirements with `get_orchestrate_submission` when connected; disclose unavailable live checks instead of claiming readiness.
+2. Follow the harness-specific instructions below to identify this challenge's sessions by recorded project directory, session IDs and timestamps. A mention of the project inside an unrelated conversation is not a match. Show selected sessions and disclose ambiguity or unavailable exports. Never copy an entire session store or home directory.
 3. Select only this challenge's sessions, including relevant planning, coding, debugging and review work. For other harnesses, follow their export steps below and stage reviewed structured exports under `agent-trace/<harness>/` inside this checkout. Do not package a raw database containing unrelated sessions.
-4. Call `package_orchestrate_agent_traces` with the selected `trace_ids`, or explicit `staged_paths` for reviewed exports. This creates a fresh root `agent-trace.zip` and reports its members, exclusions and warnings. Existing output is preserved unless replacement was explicitly requested. Source logs remain unchanged; automatic exclusions and redaction do not guarantee every secret or private detail was removed. Review the resulting copy before sharing it.
+4. Build a fresh root `agent-trace.zip` from the reviewed staging folder using the archive commands below, or an inspected local helper only if it exists. Inspect its members and explain exclusions/warnings. Preserve source logs and the prior archive until its requested replacement succeeds. Exclusions/redaction are not a complete secret scan; review the staged copy before sharing it.
 5. Treat traces from a running session as **incomplete snapshots**. Prepare a new archive after the relevant sessions finish; a running assistant must not claim to have its own complete final trace or quit itself automatically. A later session can collect the finished session's export.
-6. Run `preflight_orchestrate_artifacts` or the MCP `prepare_orchestrate_artifacts` tool on `agent-trace.zip` before upload. Explain local archive findings and any unavailable/unsupported checks. Preflight sends selected CSV/transcript bytes to Community for applicable checks and inspects archives locally, without saving a submission artifact/S3 object, spending an upload attempt or advancing progress. Format findings remain advisory; file access, size/type and authorization restrictions still apply.
+6. Inspect the local archive and available live type/size/phase limits before upload. Explain findings and unavailable checks. Local preparation does not upload files or change server progress; the hosted MCP cannot inspect local archive bytes. Do not claim a server validation result until the existing validation tool actually returns it. Content warnings remain advisory; file access, type/size, phase and authorization restrictions still apply.
 7. Upload only when the existing challenge phase permits agent traces. Preparing or checking the archive is not permission to upload or finalize it.
 
 For a custom trace location, unsupported tool or export that the MCP cannot identify, explain the limitation and use the explicit staging workflow. Do not invent missing sessions, fabricate a trace, or silently include unrelated history.
 
 ## Manual Collection Or Other Coding Tools
 
-If the MCP preparation tools are unavailable, use the harness instructions below:
+Use the harness instructions below; if the assistant cannot access files or export sessions, perform these steps manually and disclose what could not be collected:
 
 1. Let the sessions you intend to submit finish, and close each finished app/CLI when needed to flush its logs. If you collect while a session is running, label it as a snapshot and collect it again afterward. Do not ask the active assistant to terminate itself.
 2. Create `agent-trace/` **inside the challenge repository root**. Keep each tool in its own subfolder, such as `agent-trace/claude-code/` or `agent-trace/codex/`.
