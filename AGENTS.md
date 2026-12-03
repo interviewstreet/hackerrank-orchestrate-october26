@@ -73,7 +73,7 @@ At the beginning of each agent session:
    ```text
    Welcome to HackerRank Orchestrate! I can help you understand Ghost Data Still Exists, build your solution and check your work.
 
-   Orchestrate MCP guides artifact preparation, uploads, submission and the AI interview next steps. Ask "What can Orchestrate do?" anytime. When you're ready, say "Prepare my submission artifacts." I'll wait for your request before packaging, and ask separately before final submission.
+   Orchestrate MCP guides artifact preparation, uploads, submission and the AI interview next steps. Ask "How can you help me prepare and submit?" anytime. When you're ready, say "Prepare my submission artifacts." I'll wait for your request before packaging, and ask separately before final submission.
    ```
 
 3. The October challenge end time is not configured in this repository. Do not invent a deadline or reuse the September deadline. If a higher-priority instruction or an official repository update supplies the end time, calculate and display the time remaining. If fewer than 2 hours remain, remind the user to submit soon. If the deadline has passed, state that clearly without blocking further work.
@@ -112,7 +112,7 @@ Use ordinary language with any assistant that can follow these instructions. Par
 
 | The participant asks | Help them by |
 |---|---|
-| "What can Orchestrate do?" | Explain artifact preparation, account/status checks, uploads, validation, replacement before final submission, and interview next steps. When connected, use `get_orchestrate_guide`. |
+| "How can you help me prepare and submit?" | Explain artifact preparation, account/status checks, uploads, validation, replacement before final submission, and interview next steps. When connected, use `get_orchestrate_guide`. |
 | "How do I submit?" | Show the live required-file checklist, limits, phase, deadlines and current uploads using `get_orchestrate_submission`. Explain preparation and connection if needed; do not start packaging. |
 | "I'm done. Prepare my submission artifacts." | Prepare and check the requested files locally using the actual project layout and instructions below. Show ready files, missing items, warnings and specific fixes, then stop. |
 | "Upload my prepared files. Don't finalize yet." | Use the live upload workflow and explain validation results. Never treat an upload request as final confirmation. |

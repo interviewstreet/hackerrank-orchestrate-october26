@@ -130,7 +130,7 @@ After core submission, the required AI interview is still part of the journey. P
 
 ### With Orchestrate MCP
 
-Open this repository in your coding assistant and let it read `AGENTS.md`. Ask **"What can Orchestrate do?"** for the capability guide. On the challenge page, choose **Connect MCP** to configure a compatible assistant for live account/submission operations. No exact prompt or slash command is required.
+Open this repository in your coding assistant and let it read `AGENTS.md`. Ask **"How can you help me prepare and submit?"** for the capability guide. On the challenge page, choose **Connect MCP** to configure a compatible assistant for live account/submission operations. No exact prompt or slash command is required.
 
 Some assistants offer optional **Help**, **Prepare artifacts** and **Review submission** entries from the MCP prompts. The assistant controls that menu; the same ordinary-language requests work when it is absent.
 
