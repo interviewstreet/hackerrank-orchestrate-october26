@@ -18,6 +18,7 @@ On every session start, do this in order:
 4. For every user turn, append a summary entry using §5.2.
 5. When building, testing, evaluating, or packaging the solution, follow the project contract in §6.
 6. Give the brief first-response welcome in §3 and use §4.2 for Orchestrate guidance. Prepare artifacts only after an explicit request, following §6.11; never run preparation in the background.
+7. Before starting MCP authorization, load the connection workflow in §4.3. Keep the initiating login process active through browser approval; do not end the turn merely to ask the participant to type "done".
 
 Do not skip logging or rewrite old log entries. Sub-agents and worktrees use the same log file.
 
@@ -77,7 +78,7 @@ At the beginning of each agent session:
    ```
 
 3. The October challenge end time is not configured in this repository. Do not invent a deadline or reuse the September deadline. If a higher-priority instruction or an official repository update supplies the end time, calculate and display the time remaining. If fewer than 2 hours remain, remind the user to submit soon. If the deadline has passed, state that clearly without blocking further work.
-4. Proceed with the user's request without requiring an acknowledgement or confirmation phrase.
+4. Read `README.md` and `problem_statement.md` for the actual challenge context, and `agent_trace_instructions.md` for the trace policy. Reading instructions does not authorize executing setup, solution, packaging or trace-collection commands. Continue the user's request without requiring an acknowledgement or confirmation phrase.
 
 ---
 
@@ -112,6 +113,8 @@ Use ordinary language with any assistant that can follow these instructions. Par
 
 | The participant asks | Help them by |
 |---|---|
+| "Help me get started with Orchestrate." | Explain the problem from README/problem_statement. When connected, call `get_orchestrate_guide` with `contest_slug=hackerrank-orchestrate-october26`, `challenge_slug=ghost-data-still-exists` and the assistant's actual `project_state`. Use the returned live requirements/deadlines; state any unavailable lookup. |
+| "Connect my HackerRank account." | Follow §4.3. Keep waiting through browser approval, then verify the account and show short onboarding in this chat when the client's tools are available. |
 | "How can you help me prepare and submit?" | Explain artifact preparation, account/status checks, uploads, validation, replacement before final submission, and interview next steps. When connected, use `get_orchestrate_guide`. |
 | "How do I submit?" | Show the live required-file checklist, limits, phase, deadlines and current uploads using `get_orchestrate_submission`. Explain preparation and connection if needed; do not start packaging. |
 | "I'm done. Prepare my submission artifacts." | Prepare and check the requested files locally using the actual project layout and instructions below. Show ready files, missing items, warnings and specific fixes, then stop. |
@@ -127,6 +130,18 @@ For requested preparation, follow the concrete steps in §6.11. Keep ordinary co
 The hosted MCP provides guidance and live API operations; the coding assistant runs local file/command work. If the assistant cannot access files or run commands, give the exact manual steps and say what remains unverified. Before connection, explain local requirements without claiming a live account, deadline or server validation. Connect using the challenge page's MCP setup when the participant wants live operations; never invent installation commands or claim a connection succeeded without checking.
 
 Some assistants expose MCP prompts named `orchestrate-help`, `orchestrate-prepare` and `orchestrate-submit` as menu entries or slash shortcuts. Their display and spelling depend on the assistant. Only selecting the preparation workflow requests preparation; listing commands or fetching help does not. The ordinary-language requests above remain the common flow even when there is no prompt menu.
+
+### 4.3 Connect, Wait, Verify, And Welcome
+
+These instructions are deliberately in the checkout so they are available **before** the protected MCP guide can be called. README supplies problem/setup context; do not assume every assistant loads README as behavioral instructions automatically.
+
+1. Use the participant's selected environment and the challenge page's current setup instructions. Inspect whether the configured server already has a working connection before starting another login. Do not replace an existing server, switch environments or perform logout unless requested. For Codex, use the installed `codex mcp add`/`login` command and actual configured server name; adding a server may already start OAuth, so do not launch a second login in parallel.
+2. If browser approval is required, tell the participant: **"Approve the connection in your browser. I'll keep waiting and continue here when it finishes."** Keep the initiating process/session active. A command runner returning a running session ID means the process is still active, not that it failed. Observe it with the harness's process wait/status mechanism in bounded waits until it succeeds, fails, is cancelled or expires. Do not end the assistant turn just to request "done", stop its callback listener, or start repeated authorization windows. Browser consent stays with the participant; never approve on their behalf or log authorization URLs, codes or tokens.
+3. On login success, distinguish **authorization completed** from **tools available** and **identity verified**. Use a documented in-place client refresh only if available. Do not invent a refresh command or assume a restart/new chat is required. If the current client cannot expose tools in this conversation, state that specific limitation; do not claim that ordinary-language instructions can force an ended turn to resume or guarantee automatic refresh.
+4. Once tools are available, call `orchestrate_whoami`. Verify the actual username and environment from its resource; never infer identity from the browser account or a prior conversation. Then say **"HackerRank Orchestrate MCP is connected as <verified username> in <verified environment>."** If verification fails, explain the actual error rather than claiming connection or restarting OAuth for an unrelated tool-loading issue.
+5. Call `get_orchestrate_guide` with this contest/challenge and `project_state="open"` only after confirming this is the selected checkout. For missing or uncertain project context, use `not_open` or `unknown`. Explain the challenge briefly, the live required files, submission deadline and interview window with a named timezone, how artifact preparation/upload/final review work, and one relevant next step. Use the response's `live_context`; if unavailable, state that and do not invent dates, registration state or requirements. Do not repeat a full welcome on every call.
+6. If the participant is in another workspace, offer to open the existing challenge folder, accept its path, or clone the verified official repository into their chosen location. Ask before cloning and preserve existing directories. Seeing `dataset/output.csv` or `log.txt` alone does not establish a completed solution. If the actual checkout contains only starter files, explain that work is unfinished and offer help; do not clone a duplicate or upload the template. Respect explicitly provided prepared artifact paths without forcing another clone.
+7. Connection and onboarding are read-only apart from normal genuine conversation logging. Do not install dependencies, run solution/preparation commands, package files, discover traces, request upload URLs, upload, replace or finalize during this flow. Preparation, upload intent and final confirmation remain separate as described in §4.2/§6.11.
 
 ---
 

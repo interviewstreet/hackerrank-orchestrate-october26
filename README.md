@@ -132,6 +132,21 @@ After core submission, the required AI interview is still part of the journey. P
 
 Open this repository in your coding assistant and let it read `AGENTS.md`. Ask **"How can you help me prepare and submit?"** for the capability guide. On the challenge page, choose **Connect MCP** to configure a compatible assistant for live account/submission operations. No exact prompt or slash command is required.
 
+When the assistant starts authorization, approve the connection in your browser;
+it should keep the login process running and continue in the same conversation
+after completion, verify your username/environment and explain the next step.
+You should not have to type "done" when the assistant can observe completion.
+Automatic tool refresh and chat continuation depend on the assistant client; a
+successful login alone does not prove that its current chat has loaded the tools.
+
+You can also connect before cloning. The MCP guide can explain this challenge and
+its live submission requirements without reading local files. Ask **"Help me get
+started with the October Orchestrate challenge."** If you already cloned it, open
+the folder as your assistant project or share its location; otherwise the assistant
+can offer the verified clone command and wait for your permission. A starter CSV
+is not a finished solution. Nothing is packaged or uploaded merely by connecting
+or asking for guidance.
+
 Some assistants offer optional **Help**, **Prepare artifacts** and **Review submission** entries from the MCP prompts. The assistant controls that menu; the same ordinary-language requests work when it is absent.
 
 When ready, ask:
